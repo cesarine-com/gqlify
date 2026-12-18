@@ -1,4 +1,3 @@
-import moment from 'moment-timezone';
 import {ObjectId} from 'mongodb';
 export default class ActivityLogManager {
   private user: any;
@@ -23,7 +22,7 @@ export default class ActivityLogManager {
   }
 
   public async logCreate(insertedItemId) {
-    const now = moment().toDate();
+    const now = new Date();
 
     const newValue = await this.db.collection(this.collectionName).findOne({
       _id: insertedItemId,
@@ -44,7 +43,7 @@ export default class ActivityLogManager {
 
   public async logUpdate() {
     if (!this.oldValue) { return; }
-    const now = moment().toDate();
+    const now = new Date();
     const newValue = await this.db
       .collection(this.collectionName)
       .findOne({id: this.oldValue.id});
@@ -72,7 +71,7 @@ export default class ActivityLogManager {
       collectionName: this.collectionName,
       itemId: this.oldValue.id,
       userId: this.user ? this.user.id : null,
-      date: moment().toDate(),
+      date: new Date(),
       oldValue: this.oldValue,
     });
   }
@@ -102,7 +101,7 @@ export default class ActivityLogManager {
       linkToNewValue: newValueLinkTo,
       unlinkFromOldValue: oldValueUnlinkFrom,
       unlinkFromNewValue: newValueUnlinkFrom,
-      date: moment().toDate(),
+      date: new Date(),
     });
   }
 
@@ -120,7 +119,7 @@ export default class ActivityLogManager {
       oldValue: this.oldValue,
       newValue,
       userId: this.user ? this.user.id : null,
-      date: moment().toDate(),
+      date: new Date(),
     });
   }
 }

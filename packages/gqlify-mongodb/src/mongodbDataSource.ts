@@ -1,5 +1,4 @@
 import {Db, Filter} from 'mongodb';
-import moment from 'moment-timezone';
 import ActivityLogManager from './ActivityLogManager';
 import {
   first,
@@ -98,7 +97,7 @@ export class MongodbDataSource implements DataSource {
     const user = graphQlContext.user;
 
     const payload = this.transformMutation(mutation);
-    const now = moment().toDate();
+    const now = new Date();
     const insertedItem = await this.db
       .collection(this.collectionName)
       .insertOne({
@@ -141,7 +140,7 @@ export class MongodbDataSource implements DataSource {
     const payload = this.transformMutation(mutation);
     const filterQuery = this.whereToFilterQuery(where);
     if (!isEmpty(payload)) {
-      const now = moment().toDate();
+      const now = new Date();
       const user = graphQlContext.user;
 
       const activityLogManager = new ActivityLogManager(
@@ -212,7 +211,7 @@ export class MongodbDataSource implements DataSource {
   ): Promise<any> {
     // remove oldOwner foreignKey
 
-    const now = moment().toDate();
+    const now = new Date();
     const user = graphQlContext.user;
     const oldValueUnlinkFrom = await this.db
       .collection(this.collectionName)
@@ -300,7 +299,7 @@ export class MongodbDataSource implements DataSource {
   ) {
     const user = graphQlContext.user;
 
-    const now = moment().toDate();
+    const now = new Date();
 
     const relationTableName = `_${sourceSideName}_${targetSideName}`;
 
@@ -336,7 +335,7 @@ export class MongodbDataSource implements DataSource {
     targetSideId: string,
     graphQlContext: any,
   ) {
-    const now = moment().toDate();
+    const now = new Date();
     const relationTableName = `_${sourceSideName}_${targetSideName}`;
     const user = graphQlContext.user;
     const activityLogManager = new ActivityLogManager(
@@ -374,7 +373,7 @@ export class MongodbDataSource implements DataSource {
 
   public async updateMap(mutation: Mutation): Promise<any> {
     const payload = this.transformMutation(mutation);
-    const now = moment().toDate();
+    const now = new Date();
     if (!isEmpty(payload)) {
       await this.db.collection(this.objectCollection).updateOne(
         {key: this.objectKey},

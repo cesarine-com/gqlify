@@ -12,6 +12,13 @@
 </div>
 <br/>
 
+> **Maintained fork.** This is the Cesarine fork of the original (unmaintained) GQLify project.
+> It is published to npm as [`@gqlify-legacy/server`](https://www.npmjs.com/package/@gqlify-legacy/server)
+> and [`@gqlify-legacy/mongodb`](https://www.npmjs.com/package/@gqlify-legacy/mongodb), and only the
+> MongoDB data source is supported. The original `@gqlify/*` packages have not been updated since 2019
+> and must not be used. Releases are published by the `Publish to npm` workflow when a GitHub release
+> is created; see [RELEASE_NOTES.md](./RELEASE_NOTES.md).
+
 > Businesses usually involving a broad spectrum of applications, that aren't integrated and requiring human intervention at almost every step of the process this lack of integration and automation. **GQLify make API integration simple and easy.**
 
 <div align="center">
@@ -28,7 +35,7 @@
 
 ## Installation
 ``` console
-yarn add @gqlify/server
+yarn add @gqlify-legacy/server @gqlify-legacy/mongodb
 ```
 
 ## Demo
@@ -42,9 +49,9 @@ yarn add @gqlify/server
 * [Extensible framework](https://www.gqlify.com/docs/graphql-api-plugins)
 
 ## Supported data-sources
-* [Firebase](https://www.gqlify.com/docs/firebase)
-* [Firestore](https://www.gqlify.com/docs/firestore)
-* [MongoDB](https://www.gqlify.com/docs/mongodb)
+* MongoDB (`@gqlify-legacy/mongodb`)
+
+The Firebase and Firestore data sources of the original project were removed from this fork.
 
 ## Documentation
 👉 [Full documentation](https://www.gqlify.com/docs)

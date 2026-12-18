@@ -1,5 +1,27 @@
 # Release Notes
 
+## 3.5.6
+
+### Security
+
+Dependency ranges are what consumers install, so the minimum versions were raised above the known advisories. `yarn audit` on production dependencies goes from 41 findings to 3.
+
+- **`@gqlify-legacy/server`**: removed `axios` and `bluebird`. Neither was imported anywhere in the source, but `axios@^0.18.0` pinned consumers to an 0.18.x release with about 30 open advisories.
+- **`lodash`**: `^4.17.10` / `^4.17.11` → `^4.18.1` in both packages. The previous lockfile-only upgrade did not change what consumers resolve.
+- **`mongodb`**: `^6.12.0` → `^6.22.0` (fixes the driver timeout issue that can expose other requests' replies, GHSA-77w5-j825-v4qm).
+- **`flat`**: `^4.1.0` → `^5.0.2` (prototype pollution fix).
+- **`moment-timezone`**: removed. It was only used as `moment().toDate()`, now `new Date()`.
+
+### Still open
+
+- `mongodb` driver advisories fixed only in driver 7 (GHSA-qmhq-mh7j-xr7c, SRV validation, needs `>= 7.8.0`; GHSA-c5cf-gf4q-92vj, OIDC, needs `>= 7.9.0`). Moving to driver 7 has to be coordinated with consumers.
+- `uuid@3` through `graphql-tools@4`.
+
+### Repository
+
+- Added Dependabot configuration for npm and GitHub Actions.
+- README now points to the `@gqlify-legacy/*` packages.
+
 ## 3.5.1
 
 - Fixed CI: mocha now exits after tests complete (was hanging due to open MongoDB connections)
